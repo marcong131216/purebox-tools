@@ -73,6 +73,16 @@ def render_head(
             f'data-cf-beacon=\'{{"token": "{esc(cf_token)}"}}\'></script>\n'
         )
 
+    impact_id = config.get("analytics", {}).get("impactTagId", "").strip()
+    impact_tag = ""
+    if impact_id:
+        impact_tag = (
+            f'  <script type="text/javascript">(function(i,m,p,a,c,t){{c.ire_o=p;c[p]=c[p]||function(){{(c[p].a=c[p].a||[]).push(arguments)}};'
+            f't=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)}})'
+            f'(\'https://utt.impactcdn.com/{esc(impact_id)}.js\',\'script\',\'impactStat\',document,window);'
+            f'impactStat(\'transformLinks\');impactStat(\'trackImpression\');</script>\n'
+        )
+
     return f"""<!DOCTYPE html>
 <html lang="{esc(html_lang)}">
 <head>
@@ -83,7 +93,7 @@ def render_head(
   <link rel="canonical" href="{esc(canonical)}">
 {chr(10).join(hreflangs)}
   <link rel="stylesheet" href="{asset_prefix}assets/css/style.css">
-{adsense_tag}{cf_tag}</head>"""
+{adsense_tag}{cf_tag}{impact_tag}</head>"""
 
 
 def render_header(t: dict, lang: str, slug: str, depth: int, config: dict) -> str:
@@ -503,13 +513,22 @@ def render_privacy_body(t: dict, config: dict) -> str:
 
 def build_root_index(config: dict) -> str:
     brand = esc(config.get("brandName", "PureBox"))
+    impact_id = config.get("analytics", {}).get("impactTagId", "").strip()
+    impact_tag = ""
+    if impact_id:
+        impact_tag = (
+            f'\n  <script type="text/javascript">(function(i,m,p,a,c,t){{c.ire_o=p;c[p]=c[p]||function(){{(c[p].a=c[p].a||[]).push(arguments)}};'
+            f't=a.createElement(m);var z=a.getElementsByTagName(m)[0];t.async=1;t.src=i;z.parentNode.insertBefore(t,z)}})'
+            f'(\'https://utt.impactcdn.com/{esc(impact_id)}.js\',\'script\',\'impactStat\',document,window);'
+            f'impactStat(\'transformLinks\');impactStat(\'trackImpression\');</script>'
+        )
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{brand} — 100% Local Image &amp; PDF Tools</title>
-  <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="stylesheet" href="./assets/css/style.css">{impact_tag}
   <script>
     (function () {{
       var l = (navigator.language || "en").toLowerCase();

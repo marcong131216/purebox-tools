@@ -58,6 +58,7 @@
     }
   },
   "analytics": {
-    "cloudflareBeaconToken": ""
+    "cloudflareBeaconToken": "",
+    "impactTagId": "P-A8399868-744b-4d13-8571-d5292710d9091"
   }
 }
