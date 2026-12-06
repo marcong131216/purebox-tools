@@ -2,6 +2,7 @@
   "brandName": "PureBox",
   "siteUrl": "https://marcong131216.github.io/purebox-tools",
   "contactEmail": "hello@example.com",
+  "feedbackUrl": "https://github.com/marcong131216/purebox-tools/issues/new",
   "monetization": {
     "supportUrl": "https://ko-fi.com/marcong131216",
     "adsenseClient": "",

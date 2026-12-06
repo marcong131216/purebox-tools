@@ -196,6 +196,10 @@ def render_monetization(t: dict, page_key: str, config: dict) -> str:
 def render_footer(t: dict, depth: int, config: dict) -> str:
     lang_home = "./" if depth == 1 else "../"
     brand = config.get("brandName", "PureBox")
+    feedback_url = config.get("feedbackUrl", "").strip()
+    feedback_html = ""
+    if feedback_url:
+        feedback_html = f'\n        <a href="{esc(feedback_url)}" target="_blank" rel="noopener noreferrer">{esc(t["navFeedback"])}</a>'
     return f"""  <footer class="site-footer">
     <div class="container footer-inner">
       <div>© 2026 {esc(brand)} · {esc(t["footerCopy"])}</div>
@@ -203,7 +207,7 @@ def render_footer(t: dict, depth: int, config: dict) -> str:
         <a href="{lang_home}image-compressor/">{esc(t["navImg"])}</a>
         <a href="{lang_home}exif-watermark/">{esc(t["navExif"])}</a>
         <a href="{lang_home}pdf-tools/">{esc(t["navPdf"])}</a>
-        <a href="{lang_home}privacy/">{esc(t["navPrivacy"])}</a>
+        <a href="{lang_home}privacy/">{esc(t["navPrivacy"])}</a>{feedback_html}
       </div>
     </div>
   </footer>"""
