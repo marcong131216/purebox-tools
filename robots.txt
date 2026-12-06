@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marcong131216.github.io/purebox-tools/sitemap.xml

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>免费离线 PDF 合并与拆分工具 — PureBox</title>
+  <meta name="description" content="在浏览器本地合并多个 PDF 或拆分指定页数，机密文件免上传云端。">
+  <link rel="canonical" href="https://marcong131216.github.io/purebox-tools/zh-cn/pdf-tools/">
+  <link rel="alternate" hreflang="en" href="https://marcong131216.github.io/purebox-tools/en/pdf-tools/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://marcong131216.github.io/purebox-tools/zh-tw/pdf-tools/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://marcong131216.github.io/purebox-tools/zh-cn/pdf-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://marcong131216.github.io/purebox-tools/en/pdf-tools/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark">P</span>
+        <span>PureBox</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" href="../">首页</a>
+          <a class="nav-link" href="../image-compressor/">图片压缩转换</a>
+          <a class="nav-link" href="../exif-watermark/">去 EXIF 与水印</a>
+          <a class="nav-link active" href="../pdf-tools/">PDF 合并拆分</a>
+          <a class="nav-link" href="../privacy/">隐私政策</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switcher" aria-label="Language">
+          <a class="lang-btn" href="../../en/pdf-tools/">EN</a>
+          <a class="lang-btn" href="../../zh-tw/pdf-tools/">繁中</a>
+          <a class="lang-btn active" href="../../zh-cn/pdf-tools/">简中</a>
+        </div>
+        
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <div class="privacy-pill"><span class="dot-live"></span><span>100% 本地运算 · 文件绝不上传服务器</span></div>
+      <h1>PDF 合并与拆分</h1>
+      <p>100% 本地端合并多份 PDF、自由调整顺序，或拆分提取指定页面，适合处理合同与机密文件。</p>
+    </div>
+
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="panelMerge">合并 PDF</button>
+        <button type="button" class="tab-btn" data-tab="panelSplit">拆分 / 提取页面</button>
+      </div>
+
+      <div id="panelMerge" class="tab-panel active">
+        <div id="pdfMergeDrop" class="dropzone" tabindex="0" role="button">
+          <div class="dropzone-icon">📄</div>
+          <div class="dropzone-title">拖拽多个 PDF 到此处，或点击添加文件</div>
+          <div class="dropzone-sub">添加后可使用 ↑ ↓ 按钮调整合并顺序</div>
+          <input id="pdfMergeInput" type="file" accept="application/pdf,.pdf" multiple class="hidden">
+        </div>
+
+        <div id="pdfMergeQueue" class="result-list"></div>
+
+        <div class="action-bar">
+          <button id="pdfMergeBtn" type="button" class="btn btn-primary" disabled>合并并下载 PDF</button>
+          <button id="pdfMergeClearBtn" type="button" class="btn btn-secondary" disabled>清空</button>
+          <span id="pdfMergeStatus" class="meta-sub"></span>
+        </div>
+      </div>
+
+      <div id="panelSplit" class="tab-panel">
+        <div id="pdfSplitDrop" class="dropzone" tabindex="0" role="button">
+          <div class="dropzone-icon">✂️</div>
+          <div class="dropzone-title">拖拽单个 PDF 文件到此处进行拆分</div>
+          <div class="dropzone-sub">支持提取指定页码，或每页拆开打包为 ZIP</div>
+          <input id="pdfSplitInput" type="file" accept="application/pdf,.pdf" class="hidden">
+        </div>
+
+        <div id="pdfSplitInfo" style="margin-top:14px;"></div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="pdfSplitMode">拆分模式</label>
+            <select id="pdfSplitMode">
+              <option value="range">提取指定页码（导出为单个 PDF）</option>
+              <option value="every">每一页拆成独立 PDF（打包 ZIP）</option>
+              <option value="chunk">每隔 N 页拆成一份（打包 ZIP）</option>
+            </select>
+          </div>
+          <div id="pdfRangeField" class="field">
+            <label for="pdfRangeInput">输入页码或范围（例：1-3, 5）</label>
+            <input id="pdfRangeInput" type="text" placeholder="1-3, 5">
+          </div>
+          <div id="pdfChunkField" class="field hidden">
+            <label for="pdfChunkInput">每份包含页数</label>
+            <input id="pdfChunkInput" type="number" min="1" value="2">
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="pdfSplitBtn" type="button" class="btn btn-primary" disabled>开始拆分并下载</button>
+          <span id="pdfSplitStatus" class="meta-sub"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">进阶效率与隐私推荐工具</h2>
+      <div class="grid-2">
+        <div class="card affiliate-card">
+          <div>
+            <span class="badge badge-blue">进阶 PDF</span>
+            <h3 style="margin:10px 0 6px;font-size:1.05rem;">专业 PDF OCR 识别与电子签名</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">需要将扫描件转为可编辑文字，或进行远程电子签署？</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="#replace-with-your-affiliate-link">前往了解 →</a>
+          </div>
+        </div>
+        <div class="card affiliate-card">
+          <div>
+            <span class="badge badge-blue">文档协作</span>
+            <h3 style="margin:10px 0 6px;font-size:1.05rem;">一站式团队笔记与文档工作区</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">将整理好的文档、项目进度与知识库统一管理。</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="#replace-with-your-affiliate-link">前往了解 →</a>
+          </div>
+        </div>
+      </div>
+      <p class="affiliate-disclosure">说明：本站部分推荐软件包含推广返佣链接，通过链接购买不会增加您的费用。</p>
+    </section>
+    <div class="ad-slot">广告位（绑定独立域名并通过 Google AdSense 审核后启用）</div>
+  </main>
+  <script>window.PAGE_I18N = {"processing": "正在本地处理中...", "pagesUnit": "页", "pdfEncrypted": "无法读取此 PDF（可能设有密码保护或文件损坏）", "invalidRange": "页码格式错误，请输入如：1-3, 5", "done": "处理完成！"};</script>
+  <script src="../../assets/vendor/pdf-lib.min.js"></script>
+  <script src="../../assets/js/common.js"></script>
+  <script src="../../assets/js/pdf-tools.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 PureBox · 所有文件均在您的设备本地处理，断网也能运行。</div>
+      <div class="footer-links">
+        <a href="../image-compressor/">图片压缩转换</a>
+        <a href="../exif-watermark/">去 EXIF 与水印</a>
+        <a href="../pdf-tools/">PDF 合并拆分</a>
+        <a href="../privacy/">隐私政策</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{
+  "brandName": "PureBox",
+  "siteUrl": "https://marcong131216.github.io/purebox-tools",
+  "contactEmail": "hello@example.com",
+  "monetization": {
+    "supportUrl": "",
+    "adsenseClient": "",
+    "showAffiliatePlaceholders": true,
+    "affiliates": {
+      "imageCompressor": [
+        {
+          "id": "canva",
+          "url": "#replace-with-your-affiliate-link",
+          "badgeKey": "aff_badge_design",
+          "titleKey": "aff_canva_title",
+          "descKey": "aff_canva_desc"
+        },
+        {
+          "id": "cloudways",
+          "url": "#replace-with-your-affiliate-link",
+          "badgeKey": "aff_badge_hosting",
+          "titleKey": "aff_host_title",
+          "descKey": "aff_host_desc"
+        }
+      ],
+      "exifWatermark": [
+        {
+          "id": "vpn",
+          "url": "#replace-with-your-affiliate-link",
+          "badgeKey": "aff_badge_privacy",
+          "titleKey": "aff_vpn_title",
+          "descKey": "aff_vpn_desc"
+        },
+        {
+          "id": "password",
+          "url": "#replace-with-your-affiliate-link",
+          "badgeKey": "aff_badge_security",
+          "titleKey": "aff_pw_title",
+          "descKey": "aff_pw_desc"
+        }
+      ],
+      "pdfTools": [
+        {
+          "id": "pdfpro",
+          "url": "#replace-with-your-affiliate-link",
+          "badgeKey": "aff_badge_pdf",
+          "titleKey": "aff_pdf_title",
+          "descKey": "aff_pdf_desc"
+        },
+        {
+          "id": "notion",
+          "url": "#replace-with-your-affiliate-link",
+          "badgeKey": "aff_badge_workspace",
+          "titleKey": "aff_notion_title",
+          "descKey": "aff_notion_desc"
+        }
+      ]
+    }
+  },
+  "analytics": {
+    "cloudflareBeaconToken": ""
+  }
+}

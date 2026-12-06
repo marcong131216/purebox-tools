@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>免費本地圖片壓縮與 WebP 轉檔工具 — PureBox</title>
+  <meta name="description" content="在瀏覽器本地批次壓縮與轉換 JPG、PNG、WebP 圖片，免上傳更安全。">
+  <link rel="canonical" href="https://marcong131216.github.io/purebox-tools/zh-tw/image-compressor/">
+  <link rel="alternate" hreflang="en" href="https://marcong131216.github.io/purebox-tools/en/image-compressor/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://marcong131216.github.io/purebox-tools/zh-tw/image-compressor/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://marcong131216.github.io/purebox-tools/zh-cn/image-compressor/">
+  <link rel="alternate" hreflang="x-default" href="https://marcong131216.github.io/purebox-tools/en/image-compressor/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark">P</span>
+        <span>PureBox</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" href="../">首頁</a>
+          <a class="nav-link active" href="../image-compressor/">圖片壓縮轉檔</a>
+          <a class="nav-link" href="../exif-watermark/">去 EXIF 與浮水印</a>
+          <a class="nav-link" href="../pdf-tools/">PDF 合併拆分</a>
+          <a class="nav-link" href="../privacy/">隱私政策</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switcher" aria-label="Language">
+          <a class="lang-btn" href="../../en/image-compressor/">EN</a>
+          <a class="lang-btn active" href="../../zh-tw/image-compressor/">繁中</a>
+          <a class="lang-btn" href="../../zh-cn/image-compressor/">简中</a>
+        </div>
+        
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <div class="privacy-pill"><span class="dot-live"></span><span>100% 本地運算 · 檔案絕不上傳伺服器</span></div>
+      <h1>圖片批次壓縮與轉檔</h1>
+      <p>在瀏覽器本地縮小圖片檔案大小，或轉換為 WebP / JPG / PNG 格式。</p>
+    </div>
+
+    <section class="card">
+      <div id="imgDropzone" class="dropzone" tabindex="0" role="button">
+        <div class="dropzone-icon">🖼️</div>
+        <div class="dropzone-title">將圖片拖曳到此處，或點擊選擇檔案</div>
+        <div class="dropzone-sub">支援 JPG、PNG、WebP（可多選批次處理 · 絕不上傳）</div>
+        <input id="imgInput" type="file" accept="image/*" multiple class="hidden">
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <label for="imgFormat">輸出格式</label>
+          <select id="imgFormat">
+            <option value="auto">智慧選擇（PNG 轉 WebP、JPG 維持 JPG）</option>
+            <option value="image/webp">WebP（體積最小推薦）</option>
+            <option value="image/jpeg">JPEG（通用相容性最高）</option>
+            <option value="image/png">PNG（無損格式）</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="imgQuality">壓縮畫質: <strong id="imgQualityVal">82%</strong></label>
+          <input id="imgQuality" type="range" min="0.1" max="1.0" step="0.02" value="0.82">
+        </div>
+        <div class="field">
+          <label for="imgMaxWidth">最大寬度限制（px，選填）</label>
+          <input id="imgMaxWidth" type="number" min="100" max="10000" placeholder="維持原始尺寸">
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button id="imgProcessBtn" type="button" class="btn btn-primary" disabled>立即本地壓縮</button>
+        <button id="imgZipBtn" type="button" class="btn btn-emerald" disabled>全部打包下載 (.zip)</button>
+        <button id="imgClearBtn" type="button" class="btn btn-secondary" disabled>清空</button>
+        <span id="imgQueueInfo" class="meta-sub"></span>
+      </div>
+
+      <div class="notice">小提醒：PNG 本身為無損格式，若將 PNG 轉為 WebP 或 JPEG 通常可減少 60%–85% 體積。</div>
+      <div id="imgResultList" class="result-list"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">進階效率與隱私推薦工具</h2>
+      <div class="grid-2">
+        <div class="card affiliate-card">
+          <div>
+            <span class="badge badge-blue">設計修圖</span>
+            <h3 style="margin:10px 0 6px;font-size:1.05rem;">Canva Pro — 線上排版與一鍵去背</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">壓縮圖片後需要做社群海報、電商商品圖或 AI 去背嗎？</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="#replace-with-your-affiliate-link">前往了解 →</a>
+          </div>
+        </div>
+        <div class="card affiliate-card">
+          <div>
+            <span class="badge badge-blue">網站主機</span>
+            <h3 style="margin:10px 0 6px;font-size:1.05rem;">高速雲端虛擬主機</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">正在架設部落格或作品集？搭配高效能主機讓網站載入更快。</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="#replace-with-your-affiliate-link">前往了解 →</a>
+          </div>
+        </div>
+      </div>
+      <p class="affiliate-disclosure">說明：本站部分推薦軟體包含聯盟行銷連結，透過連結購買不會增加您的費用。</p>
+    </section>
+    <div class="ad-slot">廣告版位（綁定獨立網域並通過 Google AdSense 審核後啟用）</div>
+  </main>
+  <script>window.PAGE_I18N = {"selectedCount": "已選擇 {n} 個檔案（共 {s}）", "processing": "正在本地處理中...", "download": "下載"};</script>
+  <script src="../../assets/js/common.js"></script>
+  <script src="../../assets/js/image-compressor.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 PureBox · 所有檔案皆於您的裝置本地處理，斷網也能運作。</div>
+      <div class="footer-links">
+        <a href="../image-compressor/">圖片壓縮轉檔</a>
+        <a href="../exif-watermark/">去 EXIF 與浮水印</a>
+        <a href="../pdf-tools/">PDF 合併拆分</a>
+        <a href="../privacy/">隱私政策</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

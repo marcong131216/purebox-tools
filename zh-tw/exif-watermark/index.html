@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>清除照片 EXIF GPS 隱私資訊與加浮水印工具 — PureBox</title>
+  <meta name="description" content="檢查照片是否洩漏拍攝地點 GPS 與手機型號，一鍵無損清除 EXIF 並可加上防盜浮水印。">
+  <link rel="canonical" href="https://marcong131216.github.io/purebox-tools/zh-tw/exif-watermark/">
+  <link rel="alternate" hreflang="en" href="https://marcong131216.github.io/purebox-tools/en/exif-watermark/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://marcong131216.github.io/purebox-tools/zh-tw/exif-watermark/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://marcong131216.github.io/purebox-tools/zh-cn/exif-watermark/">
+  <link rel="alternate" hreflang="x-default" href="https://marcong131216.github.io/purebox-tools/en/exif-watermark/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark">P</span>
+        <span>PureBox</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" href="../">首頁</a>
+          <a class="nav-link" href="../image-compressor/">圖片壓縮轉檔</a>
+          <a class="nav-link active" href="../exif-watermark/">去 EXIF 與浮水印</a>
+          <a class="nav-link" href="../pdf-tools/">PDF 合併拆分</a>
+          <a class="nav-link" href="../privacy/">隱私政策</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switcher" aria-label="Language">
+          <a class="lang-btn" href="../../en/exif-watermark/">EN</a>
+          <a class="lang-btn active" href="../../zh-tw/exif-watermark/">繁中</a>
+          <a class="lang-btn" href="../../zh-cn/exif-watermark/">简中</a>
+        </div>
+        
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <div class="privacy-pill"><span class="dot-live"></span><span>100% 本地運算 · 檔案絕不上傳伺服器</span></div>
+      <h1>照片去 EXIF 隱私與浮水印</h1>
+      <p>檢查照片是否暗藏拍攝座標與設備資訊、無損清除中繼資料，並可選擇加上滿版證件浮水印。</p>
+    </div>
+
+    <section class="card">
+      <div id="exifDropzone" class="dropzone" tabindex="0" role="button">
+        <div class="dropzone-icon">🛡️</div>
+        <div class="dropzone-title">將照片拖曳到此處，或點擊選擇檔案</div>
+        <div class="dropzone-sub">JPEG 支援無損清除中繼資料 · PNG/WebP 乾淨重繪匯出</div>
+        <input id="exifInput" type="file" accept="image/*" multiple class="hidden">
+      </div>
+
+      <div style="margin-top:18px;">
+        <label class="checkbox-row">
+          <input id="wmEnable" type="checkbox">
+          <span>加上自訂文字浮水印</span>
+        </label>
+      </div>
+
+      <div id="wmOptions" class="controls-grid hidden">
+        <div class="field">
+          <label for="wmText">浮水印文字內容</label>
+          <input id="wmText" type="text" value="僅供核對使用 · 禁止轉載">
+        </div>
+        <div class="field">
+          <label for="wmMode">排列方式</label>
+          <select id="wmMode">
+            <option value="tiled">斜向滿版重複（最適合證件／合約）</option>
+            <option value="corner">右下角單行</option>
+            <option value="center">正中央置中</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="wmOpacity">透明度: <strong id="wmOpacityVal">35%</strong></label>
+          <input id="wmOpacity" type="range" min="0.1" max="0.9" step="0.05" value="0.35">
+        </div>
+        <div class="field">
+          <label for="wmColor">文字顏色</label>
+          <input id="wmColor" type="color" value="#ffffff">
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button id="exifProcessBtn" type="button" class="btn btn-primary" disabled>清除並處理</button>
+        <button id="exifZipBtn" type="button" class="btn btn-emerald" disabled>全部打包下載 (.zip)</button>
+        <button id="exifClearBtn" type="button" class="btn btn-secondary" disabled>清空</button>
+      </div>
+
+      <div id="exifReportBox"></div>
+      <div id="exifResultList" class="result-list"></div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">進階效率與隱私推薦工具</h2>
+      <div class="grid-2">
+        <div class="card affiliate-card">
+          <div>
+            <span class="badge badge-blue">網路隱私</span>
+            <h3 style="margin:10px 0 6px;font-size:1.05rem;">高強度加密 VPN 保護</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">清除照片定位後，也別忘了在公共 Wi-Fi 下保護您的 IP 與連線隱私。</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="#replace-with-your-affiliate-link">前往了解 →</a>
+          </div>
+        </div>
+        <div class="card affiliate-card">
+          <div>
+            <span class="badge badge-blue">帳號安全</span>
+            <h3 style="margin:10px 0 6px;font-size:1.05rem;">跨裝置密碼管理器</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">安全儲存高強度密碼與雙重驗證碼，告別重複密碼外洩風險。</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="#replace-with-your-affiliate-link">前往了解 →</a>
+          </div>
+        </div>
+      </div>
+      <p class="affiliate-disclosure">說明：本站部分推薦軟體包含聯盟行銷連結，透過連結購買不會增加您的費用。</p>
+    </section>
+    <div class="ad-slot">廣告版位（綁定獨立網域並通過 Google AdSense 審核後啟用）</div>
+  </main>
+  <script>window.PAGE_I18N = {"processing": "正在本地處理中...", "download": "下載", "inspectTitle": "隱私資訊檢測結果", "noExif": "乾淨 · 無 EXIF 資訊", "gpsWarning": "偵測到 GPS 定位並已清除！", "exifFound": "偵測到中繼資料並已清除", "noReadableTags": "此圖片未偵測到相機型號或 GPS 座標標籤。", "losslessClean": "無損清除", "canvasClean": "已清除", "watermarked": "已清除 + 浮水印", "previewLabel": "結果預覽"};</script>
+  <script src="../../assets/js/common.js"></script>
+  <script src="../../assets/js/exif-watermark.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 PureBox · 所有檔案皆於您的裝置本地處理，斷網也能運作。</div>
+      <div class="footer-links">
+        <a href="../image-compressor/">圖片壓縮轉檔</a>
+        <a href="../exif-watermark/">去 EXIF 與浮水印</a>
+        <a href="../pdf-tools/">PDF 合併拆分</a>
+        <a href="../privacy/">隱私政策</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>免費離線 PDF 合併與拆分工具 — PureBox</title>
+  <meta name="description" content="在瀏覽器本地合併多個 PDF 或拆分指定頁數，機密文件免上傳雲端。">
+  <link rel="canonical" href="https://marcong131216.github.io/purebox-tools/zh-tw/pdf-tools/">
+  <link rel="alternate" hreflang="en" href="https://marcong131216.github.io/purebox-tools/en/pdf-tools/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://marcong131216.github.io/purebox-tools/zh-tw/pdf-tools/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://marcong131216.github.io/purebox-tools/zh-cn/pdf-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://marcong131216.github.io/purebox-tools/en/pdf-tools/">
+  <link rel="stylesheet" href="../../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark">P</span>
+        <span>PureBox</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+          <a class="nav-link" href="../">首頁</a>
+          <a class="nav-link" href="../image-compressor/">圖片壓縮轉檔</a>
+          <a class="nav-link" href="../exif-watermark/">去 EXIF 與浮水印</a>
+          <a class="nav-link active" href="../pdf-tools/">PDF 合併拆分</a>
+          <a class="nav-link" href="../privacy/">隱私政策</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switcher" aria-label="Language">
+          <a class="lang-btn" href="../../en/pdf-tools/">EN</a>
+          <a class="lang-btn active" href="../../zh-tw/pdf-tools/">繁中</a>
+          <a class="lang-btn" href="../../zh-cn/pdf-tools/">简中</a>
+        </div>
+        
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme">🌙</button>
+      </div>
+    </div>
+  </header>
+  <main class="container">
+    <div class="page-head">
+      <div class="privacy-pill"><span class="dot-live"></span><span>100% 本地運算 · 檔案絕不上傳伺服器</span></div>
+      <h1>PDF 合併與拆分</h1>
+      <p>100% 本地端合併多份 PDF、自由調整順序，或拆分提取指定頁面，適合處理合約與機密檔案。</p>
+    </div>
+
+    <section class="card">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-tab="panelMerge">合併 PDF</button>
+        <button type="button" class="tab-btn" data-tab="panelSplit">拆分 / 提取頁面</button>
+      </div>
+
+      <div id="panelMerge" class="tab-panel active">
+        <div id="pdfMergeDrop" class="dropzone" tabindex="0" role="button">
+          <div class="dropzone-icon">📄</div>
+          <div class="dropzone-title">拖曳多個 PDF 到此處，或點擊新增檔案</div>
+          <div class="dropzone-sub">加入後可使用 ↑ ↓ 按鈕調整合併順序</div>
+          <input id="pdfMergeInput" type="file" accept="application/pdf,.pdf" multiple class="hidden">
+        </div>
+
+        <div id="pdfMergeQueue" class="result-list"></div>
+
+        <div class="action-bar">
+          <button id="pdfMergeBtn" type="button" class="btn btn-primary" disabled>合併並下載 PDF</button>
+          <button id="pdfMergeClearBtn" type="button" class="btn btn-secondary" disabled>清空</button>
+          <span id="pdfMergeStatus" class="meta-sub"></span>
+        </div>
+      </div>
+
+      <div id="panelSplit" class="tab-panel">
+        <div id="pdfSplitDrop" class="dropzone" tabindex="0" role="button">
+          <div class="dropzone-icon">✂️</div>
+          <div class="dropzone-title">拖曳單一 PDF 檔案到此處進行拆分</div>
+          <div class="dropzone-sub">支援提取指定頁碼，或每頁拆開打包為 ZIP</div>
+          <input id="pdfSplitInput" type="file" accept="application/pdf,.pdf" class="hidden">
+        </div>
+
+        <div id="pdfSplitInfo" style="margin-top:14px;"></div>
+
+        <div class="controls-grid">
+          <div class="field">
+            <label for="pdfSplitMode">拆分模式</label>
+            <select id="pdfSplitMode">
+              <option value="range">提取指定頁碼（匯出為單一 PDF）</option>
+              <option value="every">每一頁拆成獨立 PDF（打包 ZIP）</option>
+              <option value="chunk">每隔 N 頁拆成一份（打包 ZIP）</option>
+            </select>
+          </div>
+          <div id="pdfRangeField" class="field">
+            <label for="pdfRangeInput">輸入頁碼或範圍（例：1-3, 5）</label>
+            <input id="pdfRangeInput" type="text" placeholder="1-3, 5">
+          </div>
+          <div id="pdfChunkField" class="field hidden">
+            <label for="pdfChunkInput">每份包含頁數</label>
+            <input id="pdfChunkInput" type="number" min="1" value="2">
+          </div>
+        </div>
+
+        <div class="action-bar">
+          <button id="pdfSplitBtn" type="button" class="btn btn-primary" disabled>開始拆分並下載</button>
+          <span id="pdfSplitStatus" class="meta-sub"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2 class="section-title">進階效率與隱私推薦工具</h2>
+      <div class="grid-2">
+        <div class="card affiliate-card">
+          <div>
+            <span class="badge badge-blue">進階 PDF</span>
+            <h3 style="margin:10px 0 6px;font-size:1.05rem;">專業 PDF OCR 辨識與電子簽名</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">需要將掃描檔轉成可編輯文字，或進行具法律效力的遠端電子簽署？</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="#replace-with-your-affiliate-link">前往了解 →</a>
+          </div>
+        </div>
+        <div class="card affiliate-card">
+          <div>
+            <span class="badge badge-blue">文件協作</span>
+            <h3 style="margin:10px 0 6px;font-size:1.05rem;">一站式團隊筆記與文件工作區</h3>
+            <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">將整理好的文件、專案進度與知識庫統一管理。</p>
+          </div>
+          <div>
+            <a class="btn btn-secondary btn-sm" href="#replace-with-your-affiliate-link">前往了解 →</a>
+          </div>
+        </div>
+      </div>
+      <p class="affiliate-disclosure">說明：本站部分推薦軟體包含聯盟行銷連結，透過連結購買不會增加您的費用。</p>
+    </section>
+    <div class="ad-slot">廣告版位（綁定獨立網域並通過 Google AdSense 審核後啟用）</div>
+  </main>
+  <script>window.PAGE_I18N = {"processing": "正在本地處理中...", "pagesUnit": "頁", "pdfEncrypted": "無法讀取此 PDF（可能設有密碼保護或檔案損毀）", "invalidRange": "頁碼格式錯誤，請輸入如：1-3, 5", "done": "處理完成！"};</script>
+  <script src="../../assets/vendor/pdf-lib.min.js"></script>
+  <script src="../../assets/js/common.js"></script>
+  <script src="../../assets/js/pdf-tools.js"></script>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© 2026 PureBox · 所有檔案皆於您的裝置本地處理，斷網也能運作。</div>
+      <div class="footer-links">
+        <a href="../image-compressor/">圖片壓縮轉檔</a>
+        <a href="../exif-watermark/">去 EXIF 與浮水印</a>
+        <a href="../pdf-tools/">PDF 合併拆分</a>
+        <a href="../privacy/">隱私政策</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

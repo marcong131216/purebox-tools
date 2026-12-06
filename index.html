@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PureBox — 100% Local Image &amp; PDF Tools</title>
+  <link rel="stylesheet" href="./assets/css/style.css">
+  <script>
+    (function () {
+      var l = (navigator.language || "en").toLowerCase();
+      if (l.startsWith("zh-tw") || l.startsWith("zh-hk") || l.startsWith("zh-mo") || l.includes("hant")) {
+        window.location.replace("./zh-tw/");
+      } else if (l.startsWith("zh")) {
+        window.location.replace("./zh-cn/");
+      } else {
+        window.location.replace("./en/");
+      }
+    })();
+  </script>
+</head>
+<body>
+  <main class="container" style="text-align:center;padding-top:80px;">
+    <h1>PureBox</h1>
+    <p style="color:var(--text-muted);margin-bottom:24px;">100% Local Browser Tools · Choose your language</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+      <a class="btn btn-primary" href="./en/">English</a>
+      <a class="btn btn-primary" href="./zh-tw/">繁體中文</a>
+      <a class="btn btn-primary" href="./zh-cn/">简体中文</a>
+    </div>
+  </main>
+</body>
+</html>
