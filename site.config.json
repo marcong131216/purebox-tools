@@ -3,9 +3,9 @@
   "siteUrl": "https://marcong131216.github.io/purebox-tools",
   "contactEmail": "hello@example.com",
   "monetization": {
-    "supportUrl": "",
+    "supportUrl": "https://ko-fi.com/marcong131216",
     "adsenseClient": "",
-    "showAffiliatePlaceholders": true,
+    "showAffiliatePlaceholders": false,
     "affiliates": {
       "imageCompressor": [
         {
